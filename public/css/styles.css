@@ -1,0 +1,1463 @@
+/* ============================================================================
+   MICROSTOCK CEFA - SISTEMA DE DISEÑO OFICIAL SENA LA ANGOSTURA
+   Réplica exacta 1:1 de la maqueta aprobada del Panel de Control
+   Paleta: Verde SENA #39A900, Verde Claro #E8F5E3, Fondo #F8FAF8, Texto #1F2937
+   ============================================================================ */
+
+:root {
+    --cefa-sena: #39A900;             /* Verde corporativo SENA */
+    --cefa-sena-hover: #2E8800;
+    --cefa-green-light: #E8F5E3;       /* Verde claro fondos activos */
+    --cefa-green-subtle: #F3FAF0;      /* Verde muy suave */
+    --cefa-green-table: #EAF5E7;       /* Verde cabecera tabla maqueta */
+    --cefa-white: #FFFFFF;             /* Blanco */
+    --cefa-body-bg: #F8FAF8;          /* Fondo general suave */
+    --cefa-text-main: #1F2937;        /* Texto principal */
+    --cefa-text-muted: #64748B;       /* Texto secundario */
+    --cefa-border: #E5E7EB;           /* Borde sutil tarjetas */
+
+    /* Compatibilidad con vistas previas */
+    --cefa-primary: #39A900;
+    --cefa-primary-hover: #2E8800;
+    --cefa-secondary: #39A900;
+    --cefa-card-bg: #FFFFFF;
+
+    --sidebar-width: 250px;
+    --topbar-height: 58px;
+    --card-radius: 14px;
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.03);
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.05);
+}
+
+html {
+    font-size: 15px;
+    -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cefa-body-bg) !important;
+    color: var(--cefa-text-main) !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--cefa-sena);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--cefa-sena-hover);
+}
+
+/* ============================================================================
+   ESTRUCTURA GENERAL (APP SHELL)
+   ============================================================================ */
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--cefa-body-bg);
+}
+
+/* ============================================================================
+   SIDEBAR LATERAL (FONDO BLANCO Y ONDA INFERIOR)
+   ============================================================================ */
+
+.app-sidebar {
+    width: var(--sidebar-width) !important;
+    background-color: #FFFFFF !important;
+    border-right: 1px solid var(--cefa-border) !important;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.02) !important;
+    color: var(--cefa-text-main) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    z-index: 1040 !important;
+    overflow: hidden !important;
+    transition: transform 0.22s ease-in-out;
+}
+
+/* Cabecera / Marca SENA MicroStock CEFA */
+.app-sidebar-brand {
+    padding: 0.95rem 0.85rem 0.45rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.sidebar-brand-img {
+    width: auto;
+    height: 44px;
+    max-height: 48px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-brand-img:hover {
+    transform: scale(1.04);
+}
+
+.sidebar-brand-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--cefa-text-dark);
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+}
+
+.sidebar-brand-sub {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--cefa-sena);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn-sidebar-close {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+    background: transparent;
+    border: none;
+    font-size: 1.15rem;
+    color: var(--cefa-text-muted);
+    cursor: pointer;
+}
+
+/* Lista de Navegación */
+.app-sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem 0.75rem 2rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+}
+
+.app-sidebar-nav::-webkit-scrollbar {
+    width: 3px;
+}
+.app-sidebar-nav::-webkit-scrollbar-thumb {
+    background: #E2E8F0;
+    border-radius: 4px;
+}
+
+.nav-section-title {
+    font-size: 0.65rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: #9CA3AF !important;
+    font-weight: 700 !important;
+    padding: 0.45rem 0.65rem 0.2rem 0.65rem !important;
+    margin-top: 0.25rem !important;
+}
+
+/* Enlaces del Sidebar */
+.app-sidebar .nav-link {
+    color: #374151 !important;
+    padding: 0.45rem 0.75rem !important;
+    border-radius: 8px !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.55rem !important;
+    margin-bottom: 0.18rem !important;
+    background: transparent !important;
+    transition: all 0.18s ease;
+}
+
+.app-sidebar .nav-link i {
+    font-size: 1.05rem;
+    color: #4B5563;
+    width: 20px;
+    text-align: center;
+    transition: color 0.18s ease;
+}
+
+.app-sidebar .nav-link:hover {
+    color: var(--cefa-sena) !important;
+    background-color: var(--cefa-green-subtle) !important;
+}
+
+.app-sidebar .nav-link:hover i {
+    color: var(--cefa-sena);
+}
+
+/* Enlace Activo (Exacto a la Imagen: Panel de Control en verde suave con icono en recuadro verde) */
+.app-sidebar .nav-link.active {
+    color: #1F2937 !important;
+    background-color: var(--cefa-green-light) !important;
+    font-weight: 700 !important;
+}
+
+.app-sidebar .nav-link.active .sidebar-icon-box {
+    background-color: var(--cefa-sena);
+    color: #FFFFFF !important;
+}
+
+.app-sidebar .nav-link.active i {
+    color: var(--cefa-sena) !important;
+}
+
+.sidebar-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background-color: transparent;
+    color: inherit;
+    flex-shrink: 0;
+}
+
+/* Submenús colapsables en Sidebar (Compactos y limpios, exactos a la imagen de referencia) */
+.nav-chevron {
+    font-size: 0.68rem !important;
+    color: #9CA3AF !important;
+    transition: transform 0.2s ease;
+}
+
+[aria-expanded="true"] .nav-chevron {
+    transform: rotate(180deg);
+    color: var(--cefa-sena) !important;
+}
+
+.nav-sublist {
+    padding-left: 0 !important;
+    padding-top: 0.1rem !important;
+    padding-bottom: 0.25rem !important;
+    margin: 0 !important;
+    border-left: none !important;
+    list-style: none !important;
+}
+
+.nav-sublink {
+    font-size: 0.8rem !important;
+    color: #4B5563 !important;
+    padding: 0.22rem 0.6rem 0.22rem 2.1rem !important;
+    border-radius: 6px !important;
+    display: block !important;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+}
+
+.nav-sublink:hover {
+    color: var(--cefa-sena) !important;
+    background-color: var(--cefa-green-subtle) !important;
+}
+
+.nav-sublink.active {
+    color: var(--cefa-sena) !important;
+    font-weight: 700 !important;
+    background-color: var(--cefa-green-light) !important;
+}
+
+.sidebar-divider {
+    border-top: 1px solid #E5E7EB;
+    margin: 0.6rem 0.5rem;
+}
+
+/* Ondas vectoriales en la parte inferior del Sidebar (Fondo orgánico curvo SVG) */
+.sidebar-wave-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 110px;
+    pointer-events: none;
+    line-height: 0;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.sidebar-wave-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+/* ============================================================================
+   CONTENEDOR PRINCIPAL Y BARRA SUPERIOR (TOPBAR)
+   ============================================================================ */
+
+.app-main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-left: var(--sidebar-width) !important;
+    background-color: var(--cefa-body-bg);
+}
+
+.app-topbar {
+    height: var(--topbar-height) !important;
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid var(--cefa-border) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem !important;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+}
+
+.btn-topbar-toggle {
+    background: transparent;
+    border: none;
+    font-size: 1.25rem;
+    color: #1F2937;
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.topbar-title {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    color: #1F2937 !important;
+    margin: 0 !important;
+    letter-spacing: -0.01em;
+}
+
+.topbar-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #1F2937;
+}
+
+.topbar-date i {
+    color: var(--cefa-sena);
+    font-size: 0.95rem;
+}
+
+.topbar-divider {
+    width: 1px;
+    height: 18px;
+    background-color: #E5E7EB;
+    margin: 0 0.75rem;
+}
+
+.btn-topbar-user {
+    background: transparent;
+    border: none;
+    padding: 0.2rem 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.topbar-user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--cefa-sena);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.topbar-user-name {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1F2937;
+}
+
+/* Área de Contenido Principal */
+.app-main-content {
+    flex: 1;
+    padding: 0.95rem 1.35rem 1.25rem 1.35rem !important;
+}
+
+/* Footer */
+.app-footer {
+    padding: 0.65rem 1.5rem;
+    background-color: #FFFFFF;
+    border-top: 1px solid var(--cefa-border);
+    font-size: 0.75rem;
+    color: var(--cefa-text-muted);
+    margin-top: auto;
+}
+
+/* Backdrop Mobile */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1030;
+}
+
+/* ============================================================================
+   BANNER DE BIENVENIDA (BANNER BLANCO CON DEGRADADO VERDE Y MICROSCOPIO)
+   ============================================================================ */
+
+.cefa-welcome-card {
+    background-color: #FFFFFF !important;
+    background-image: linear-gradient(105deg, #FFFFFF 0%, #FFFFFF 45%, #F3FAF0 78%, #E8F5E3 100%) !important;
+    border: 1px solid var(--cefa-border) !important;
+    border-radius: var(--card-radius) !important;
+    box-shadow: var(--shadow-card) !important;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 1.15rem !important;
+}
+
+.welcome-accent-bar {
+    width: 4px;
+    height: 46px;
+    background-color: var(--cefa-sena);
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.welcome-title {
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    color: #1F2937 !important;
+    margin-bottom: 0.15rem !important;
+    letter-spacing: -0.015em;
+}
+
+.welcome-subtitle {
+    font-size: 0.84rem !important;
+    color: #64748B !important;
+    margin-bottom: 0 !important;
+}
+
+.welcome-media-container {
+    height: 100%;
+    min-height: 105px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.welcome-media-img {
+    height: 105px;
+    width: auto;
+    object-fit: cover;
+    border-top-right-radius: var(--card-radius);
+    border-bottom-right-radius: var(--card-radius);
+    mask-image: linear-gradient(to right, transparent 0%, black 20%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%);
+}
+
+/* Accesos rápidos compactos tipo pastilla en Banner (Sin largueros) */
+.welcome-quick-pills {
+    margin-top: 0.35rem;
+}
+
+.pill-shortcut {
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--cefa-border) !important;
+    border-radius: 50px !important;
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    color: #374151 !important;
+    padding: 0.24rem 0.72rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    text-decoration: none !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.15s ease;
+}
+
+.pill-shortcut:hover {
+    border-color: var(--cefa-sena) !important;
+    color: var(--cefa-sena) !important;
+    background-color: var(--cefa-green-subtle) !important;
+    transform: translateY(-1px);
+}
+
+.pill-shortcut.danger {
+    background-color: #FEE2E2 !important;
+    color: #DC2626 !important;
+    border-color: #FECACA !important;
+}
+
+/* ============================================================================
+   TARJETAS DE INDICADORES (4 KPIS EXACTOS A LA MAQUETA)
+   ============================================================================ */
+
+.cefa-stat-card {
+    background-color: #FFFFFF !important;
+    background-image: radial-gradient(circle at 100% 100%, #F3FAF0 0%, #FFFFFF 65%) !important;
+    border: 1px solid var(--cefa-border) !important;
+    border-radius: var(--card-radius) !important;
+    padding: 1.1rem 1.15rem !important;
+    box-shadow: var(--shadow-card) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.95rem !important;
+    height: 100% !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cefa-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover) !important;
+}
+
+.stat-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: var(--cefa-green-light);
+    color: var(--cefa-sena);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.stat-icon-box.circle {
+    border-radius: 50%;
+}
+
+.stat-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.stat-label {
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
+    color: var(--cefa-text-muted) !important;
+    margin-bottom: 0.18rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stat-number {
+    font-size: 1.75rem !important;
+    font-weight: 800 !important;
+    color: #1F2937 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em;
+}
+
+.stat-trend {
+    font-size: 0.74rem !important;
+    font-weight: 600 !important;
+    color: var(--cefa-sena) !important;
+    margin-top: 0.15rem !important;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.stat-trend.warning {
+    color: #D97706 !important;
+}
+
+/* ============================================================================
+   ACTIVIDAD RECIENTE (COLUMNA IZQUIERDA 67%)
+   ============================================================================ */
+
+.cefa-activity-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--cefa-border) !important;
+    border-radius: var(--card-radius) !important;
+    box-shadow: var(--shadow-card) !important;
+    overflow: hidden;
+    height: 100%;
+}
+
+.activity-header {
+    padding: 0.95rem 1.25rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #FFFFFF;
+}
+
+.activity-title {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    color: #1F2937 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.activity-title i {
+    color: var(--cefa-sena);
+    font-size: 1.15rem;
+}
+
+.activity-link-more {
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    color: var(--cefa-sena) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.activity-link-more:hover {
+    color: var(--cefa-sena-hover) !important;
+    text-decoration: underline;
+}
+
+.activity-table {
+    margin: 0 !important;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.activity-table thead th {
+    background-color: var(--cefa-green-table) !important;
+    color: #374151 !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1.25rem !important;
+    border: none !important;
+}
+
+.activity-table tbody td {
+    padding: 0.95rem 1.25rem !important;
+    font-size: 0.85rem !important;
+    color: #1F2937 !important;
+    border-bottom: 1px solid #F1F5F9 !important;
+    vertical-align: middle;
+}
+
+.activity-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.activity-table tbody tr:hover {
+    background-color: #FAFCFA !important;
+}
+
+.activity-type-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 600;
+}
+
+.activity-type-cell i {
+    font-size: 1.05rem;
+}
+
+/* Badges con punto indicador redondo */
+.badge-pill-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    padding: 0.3rem 0.8rem !important;
+    border-radius: 50px !important;
+    white-space: nowrap;
+}
+
+.badge-pill-status::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.badge-pill-success {
+    background-color: #E8F5E3 !important;
+    color: #2E7D32 !important;
+}
+.badge-pill-success::before {
+    background-color: #2E7D32 !important;
+}
+
+.badge-pill-process {
+    background-color: #E0F2FE !important;
+    color: #0284C7 !important;
+}
+.badge-pill-process::before {
+    background-color: #0284C7 !important;
+}
+
+.badge-pill-warning {
+    background-color: #FEF3C7 !important;
+    color: #D97706 !important;
+}
+.badge-pill-warning::before {
+    background-color: #D97706 !important;
+}
+
+.badge-pill-danger {
+    background-color: #FEE2E2 !important;
+    color: #DC2626 !important;
+}
+.badge-pill-danger::before {
+    background-color: #DC2626 !important;
+}
+
+/* ============================================================================
+   TARJETAS PROMO MICROSTOCK CEFA (COLUMNA DERECHA 33%)
+   ============================================================================ */
+
+.cefa-promo-card {
+    background-color: #FFFFFF !important;
+    background-image: radial-gradient(circle at 100% 100%, #E8F5E3 0%, #F3FAF0 45%, #FFFFFF 75%) !important;
+    border: 1px solid var(--cefa-border) !important;
+    border-radius: var(--card-radius) !important;
+    padding: 1.45rem 1.35rem !important;
+    box-shadow: var(--shadow-card) !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.promo-title {
+    font-size: 1.3rem !important;
+    font-weight: 800 !important;
+    color: #1F2937 !important;
+    margin-bottom: 0.25rem !important;
+    letter-spacing: -0.015em;
+}
+
+.promo-subtitle {
+    font-size: 0.84rem !important;
+    color: var(--cefa-text-muted) !important;
+    margin-bottom: 1.4rem !important;
+    max-width: 220px;
+}
+
+.promo-flask-img {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    top: auto;
+    transform: none;
+    width: 75px;
+    height: 85px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.btn-cefa-action {
+    background-color: #2E8800 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 50px !important;
+    padding: 0.52rem 1.3rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    box-shadow: 0 4px 12px rgba(46, 136, 0, 0.25) !important;
+    transition: all 0.2s ease;
+}
+
+.btn-cefa-action:hover {
+    background-color: #246B00 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(46, 136, 0, 0.32) !important;
+
+    box-shadow: 0 4px 14px rgba(46, 136, 0, 0.32) !important;
+}
+
+/* ============================================================================
+   REORGANIZACIÓN MODULAR — ESTILOS COMPONENTES
+   ============================================================================ */
+
+/* 1. Conmutador de Enfoque Operativo en Dashboard (Vista General vs Mi Jornada) */
+.dashboard-view-switcher {
+    background-color: var(--cefa-green-subtle);
+    border: 1px solid var(--cefa-border);
+    border-radius: 30px;
+    padding: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.switcher-btn {
+    border: none;
+    background: transparent;
+    padding: 0.35rem 0.95rem;
+    border-radius: 24px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cefa-text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.switcher-btn:hover {
+    color: var(--cefa-sena);
+}
+
+.switcher-btn.active {
+    background-color: var(--cefa-sena);
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 6px rgba(57, 169, 0, 0.28);
+}
+
+.jornada-item-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--cefa-border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow-card);
+    transition: all 0.2s ease;
+}
+
+.jornada-item-card:hover {
+    border-color: var(--cefa-sena);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.jornada-icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* 2. Hub de Navegación por Pestañas SENA */
+.cefa-nav-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid var(--cefa-border);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.cefa-tab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cefa-text-muted);
+    text-decoration: none;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.cefa-tab-link:hover {
+    color: var(--cefa-sena);
+    background-color: var(--cefa-green-subtle);
+}
+
+.cefa-tab-link.active {
+    color: var(--cefa-sena);
+    border-bottom-color: var(--cefa-sena);
+    background-color: #FFFFFF;
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.03);
+}
+
+.cefa-tab-badge {
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    background-color: var(--cefa-green-light);
+    color: var(--cefa-sena);
+    font-weight: 700;
+}
+
+/* 3. Semáforo de Estado Operativo / Mantenimiento */
+.semaphore-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+}
+.semaphore-dot.ok { background-color: #10B981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.5); }
+.semaphore-dot.warning { background-color: #F59E0B; box-shadow: 0 0 6px rgba(245, 158, 11, 0.5); }
+.semaphore-dot.danger { background-color: #EF4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.5); }
+
+/* 4. Pipeline de Aguas LCB-AP */
+.lcb-pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #FFFFFF;
+    border: 1px solid var(--cefa-border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow-x: auto;
+    gap: 1rem;
+}
+
+.pipeline-node {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    flex: 1;
+    min-width: 170px;
+}
+
+.pipeline-node-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--cefa-body-bg);
+    border: 2px solid #D1D5DB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cefa-text-muted);
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.pipeline-node.completed .pipeline-node-icon {
+    background-color: #10B981;
+    border-color: #10B981;
+    color: #FFFFFF;
+}
+
+.pipeline-node.active .pipeline-node-icon {
+    background-color: var(--cefa-sena);
+    border-color: var(--cefa-sena);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 4px var(--cefa-green-light);
+}
+
+.pipeline-node-title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--cefa-text-dark);
+    margin-bottom: 2px;
+}
+
+.pipeline-node-sub {
+    font-size: 0.72rem;
+    color: var(--cefa-text-muted);
+}
+
+.pipeline-connector {
+    height: 2px;
+    background-color: #E5E7EB;
+    flex-grow: 1;
+    margin: 0 0.5rem;
+}
+
+.pipeline-connector.active {
+    background-color: var(--cefa-sena);
+}
+
+/* 5. Comparador Visual Antes vs Después (Diff de Solicitudes) */
+.diff-box {
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+}
+.diff-box.original {
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+}
+.diff-box.proposed {
+    background-color: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    color: #166534;
+}
+
+/* ============================================================================
+   RESPONSIVIDAD
+   ============================================================================ */
+
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        transform: translateX(-100%) !important;
+    }
+    .app-sidebar.show {
+        transform: translateX(0) !important;
+    }
+    .sidebar-backdrop.show {
+        display: block !important;
+    }
+    .app-main-wrapper {
+        margin-left: 0 !important;
+    }
+    .app-topbar {
+        padding: 0 1rem !important;
+    }
+    .app-main-content {
+        padding: 1.25rem 1rem !important;
+    }
+    .promo-flask-img {
+        display: none;
+    }
+}
+
+/* ============================================================================
+   PÁGINA DE INICIO DE SESIÓN / PORTAL INDEX OFICIAL MICROSTOC CEFA
+   Réplica exacta 1:1 de la maqueta institucional aprobada
+   ============================================================================ */
+
+.login-page-body {
+    background-color: #F8FAF8;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--cefa-text-main);
+    overflow-x: hidden;
+}
+
+.login-page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #F8FAF8 url('../images/login_bg_clean.jpg') no-repeat center center;
+    background-size: cover;
+    position: relative;
+}
+
+/* Área central de contenido */
+.login-content-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 2.5rem 1.5rem 2rem 1.5rem;
+}
+
+/* Columna Hero Izquierda */
+.login-hero-container {
+    max-width: 620px;
+}
+
+.login-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+}
+
+.login-brand-icon {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.login-brand-titles {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-brand-name {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #1F2937;
+    letter-spacing: -0.03em;
+}
+
+.login-brand-name span {
+    color: #2E8800;
+}
+
+.login-brand-sub {
+    font-size: 0.84rem;
+    font-weight: 800;
+    letter-spacing: 0.4em;
+    color: #1F2937;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+}
+
+.login-hero-headline {
+    font-size: 2.45rem;
+    font-weight: 800;
+    line-height: 1.18;
+    color: #1F2937;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+}
+
+.login-hero-headline .text-accent {
+    color: #2E8800;
+}
+
+.login-hero-lead {
+    font-size: 1.1rem;
+    color: #4B5563;
+    font-weight: 500;
+    margin-bottom: 2.25rem;
+}
+
+/* 4 Pilares de Funcionalidad */
+.login-pillars-row {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(229, 231, 235, 0.9);
+    border-radius: 16px;
+    padding: 0.85rem 1.35rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.pillar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 0.5rem;
+}
+
+.pillar-icon {
+    font-size: 1.65rem;
+    color: #39A900;
+    line-height: 1;
+    margin-bottom: 0.35rem;
+}
+
+.pillar-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #1F2937;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.pillar-divider {
+    width: 1px;
+    height: 38px;
+    background-color: #D1D5DB;
+    margin: 0 1rem;
+}
+
+/* Columna Derecha: Tarjeta Flotante */
+.login-card-floating {
+    background-color: #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(229, 231, 235, 0.9);
+    padding: 2.35rem 2.25rem 2rem 2.25rem;
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    z-index: 10;
+}
+
+.login-card-top-symbol {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 0.75rem auto;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.login-card-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #1F2937;
+    margin-bottom: 0.2rem;
+    letter-spacing: -0.015em;
+    text-align: center;
+}
+
+.login-card-title .text-sena {
+    color: #2E8800;
+}
+
+.login-card-sub {
+    font-size: 0.86rem;
+    color: #64748B;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Campos de Formulario con icono integrado */
+.login-field-wrap {
+    background-color: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+.login-field-wrap:focus-within {
+    border-color: #39A900;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.12);
+}
+
+.login-field-icon {
+    padding-left: 1rem;
+    padding-right: 0.25rem;
+    color: #64748B;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+}
+
+.login-field-input {
+    flex: 1;
+    border: none !important;
+    background: transparent !important;
+    padding: 0.75rem 0.75rem 0.75rem 0.5rem !important;
+    font-size: 0.9rem !important;
+    color: #1F2937 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.login-field-input::placeholder {
+    color: #94A3B8;
+}
+
+.login-toggle-eye {
+    background: transparent;
+    border: none;
+    color: #64748B;
+    padding: 0 1rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+}
+
+.login-toggle-eye:hover {
+    color: #39A900;
+}
+
+/* Recordar sesión y Olvidaste tu contraseña */
+.login-options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    padding: 0 0.2rem;
+}
+
+.login-checkbox-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.login-checkbox {
+    width: 17px;
+    height: 17px;
+    accent-color: #39A900;
+    cursor: pointer;
+}
+
+.login-checkbox-label {
+    font-size: 0.82rem;
+    color: #374151;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    margin: 0;
+}
+
+.login-forgot-link {
+    font-size: 0.82rem;
+    color: #2E8800;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.login-forgot-link:hover {
+    color: #1F6B00;
+    text-decoration: underline;
+}
+
+/* Botón Iniciar Sesión */
+.btn-login-cta {
+    background-color: #2E8800 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0.78rem 1.5rem !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    box-shadow: 0 4px 14px rgba(46, 136, 0, 0.28) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-login-cta:hover {
+    background-color: #246B00 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(46, 136, 0, 0.35) !important;
+}
+
+/* Divisor SENA */
+.login-sena-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.35rem 0 0.85rem 0;
+}
+
+.login-sena-divider::before,
+.login-sena-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.login-sena-divider span {
+    padding: 0 0.85rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #94A3B8;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* Barra Inferior Oscura Oficial */
+.login-bottom-bar {
+    background-color: #122822;
+    color: #FFFFFF;
+    padding: 0.65rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    z-index: 10;
+}
+
+.login-bottom-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.login-sena-symbol-mini {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+}
+
+.login-bottom-text {
+    font-size: 0.82rem;
+    color: #E2E8F0;
+    font-weight: 500;
+}
+
+.login-bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #E2E8F0;
+}
+
+.login-bottom-right i {
+    color: #39A900;
+    font-size: 1.15rem;
+}
+
+/* Responsividad para móviles y tablets */
+@media (max-width: 991.98px) {
+    .login-page-wrapper {
+        background-position: left center;
+    }
+    .login-content-area {
+        padding: 2rem 1rem 2rem 1rem;
+    }
+    .login-hero-container {
+        text-align: center;
+        margin-bottom: 2rem;
+        max-width: 100%;
+    }
+    .login-brand-badge {
+        justify-content: center;
+    }
+    .login-hero-headline {
+        font-size: 1.85rem;
+    }
+    .login-pillars-row {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+    }
+    .pillar-divider {
+        display: none;
+    }
+    .login-bottom-bar {
+        padding: 0.75rem 1.25rem;
+        justify-content: center;
+        text-align: center;
+    }
+}
