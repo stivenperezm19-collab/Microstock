@@ -27,6 +27,14 @@ define('BASE_URL', $baseUrl);
 // ─── 2. PARSEO DE URL ──────────────────────────────────────────────────────
 
 $url = isset($_GET['url']) ? rtrim($_GET['url'], '/') : '';
+if ($url === '') {
+    // Wasmer/PHPix no siempre aplica .htaccess ni define ?url=... para rutas limpias.
+    $rutaSolicitada = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    if (BASE_URL !== '' && strpos($rutaSolicitada, BASE_URL . '/') === 0) {
+        $rutaSolicitada = substr($rutaSolicitada, strlen(BASE_URL));
+    }
+    $url = trim($rutaSolicitada, '/');
+}
 $url = filter_var($url, FILTER_SANITIZE_URL);
 $segmentos = $url ? explode('/', $url) : [];
 
