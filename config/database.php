@@ -1,20 +1,37 @@
+
 <?php
 /*
  * ============================================================================
  * CONEXIÓN A LA BASE DE DATOS (PDO) — MICROSTOC CEFA
  * ============================================================================
  * Motor: MySQL 8.0+ (InnoDB / utf8mb4)
- * Seguridad: Sentencias preparadas nativas (ATTR_EMULATE_PREPARES = false)
+ * Entornos: Wasmer Hosting / Laragon
+ * Seguridad: Sentencias preparadas nativas
  * Norma: Este archivo es el ÚNICO punto de acceso a la base de datos.
  * ============================================================================
  */
 
-$host     = '127.0.0.1';
-$db       = 'microstoc_cefa';
-$user     = 'root';
-$password = '';               // Laragon: contraseña vacía por defecto
-$port     = 3306;
-$charset  = 'utf8mb4';
+// Detectar configuración de Wasmer Hosting
+if (getenv('DB_HOST') !== false) {
+
+    $host     = getenv('DB_HOST');
+    $db       = getenv('DB_NAME');
+    $user     = getenv('DB_USERNAME');
+    $password = getenv('DB_PASSWORD');
+    $port     = getenv('DB_PORT');
+
+} else {
+
+    // Configuración local para Laragon
+    $host     = '127.0.0.1';
+    $db       = 'microstoc_cefa';
+    $user     = 'root';
+    $password = '';
+    $port     = 3306;
+
+}
+
+$charset = 'utf8mb4';
 
 $dsn = "mysql:host={$host};port={$port};dbname={$db};charset={$charset}";
 
@@ -25,8 +42,16 @@ $options = [
 ];
 
 try {
+
     $pdo = new PDO($dsn, $user, $password, $options);
+
 } catch (PDOException $e) {
+
     http_response_code(503);
-    die('Error crítico de conexión: ' . $e->getMessage());
+
+    // Registrar el error sin exponer información sensible
+    error_log('MICROSTOC CEFA: ' . $e->getMessage());
+
+    die('Error crítico de conexión a la base de datos.');
+
 }
